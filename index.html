@@ -834,6 +834,20 @@
         }
 
         /* ================= PHẦN IN DÙNG CHUNG 100% THÔNG SỐ VỚI MÁY TÍNH ================= */
+#sidebar-form-page11 .qr-box{background:#f0fdf4;border:1px dashed #16a34a;padding:10px;border-radius:8px;display:flex;flex-direction:column;gap:6px}
+#sidebar-form-page11 .qr-box button{padding:8px;border:none;border-radius:6px;font-weight:bold;cursor:pointer;color:#fff;background:#16a34a}
+#sidebar-form-page11 .qr-box button.alt{background:#475569}
+#t11-video{width:100%;border-radius:6px;display:none;background:#000}
+#t11-status{font-size:12px;color:#15803d;min-height:16px}
+#page-view-11{font-size:13.5px;line-height:1.5;padding:10mm 14mm}
+#page-view-11 h2{text-align:center;font-size:17px;text-transform:uppercase;margin-bottom:6px}
+#page-view-11 .sec{font-weight:bold;text-transform:uppercase;margin:8px 0 3px;font-size:14px}
+#page-view-11 .row{display:flex;gap:16px;margin-bottom:3px}
+#page-view-11 .row>div{flex:1}
+#page-view-11 .ln{margin-bottom:3px}
+#page-view-11 .sub{padding-left:16px}
+#page-view-11 .t11o{color:red;font-weight:bold;border-bottom:1px dotted #000;padding:0 4px}
+@media print{#page-view-11.paper-sheet{padding:10mm 14mm!important;font-size:13.5px!important;line-height:1.5!important;height:296mm!important;overflow:hidden!important}}
         @media print {
             html, body, body.is-mobile-app {
                 background: white !important;
@@ -922,6 +936,7 @@
             }
         }
     </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 </head>
 <body>
 
@@ -1277,7 +1292,8 @@
                 </div>
             </div>
 
-            <!-- KHUNG NHẬP LIỆU RIÊNG DÀNH CHO TRANG 8 (QR HD SAISON) -->
+            <div id="sidebar-form-page11" style="display:none;flex-direction:column;gap:10px;margin-top:5px"></div>
+<!-- KHUNG NHẬP LIỆU RIÊNG DÀNH CHO TRANG 8 (QR HD SAISON) -->
             <div id="sidebar-form-page8" style="display: none; flex-direction: column; gap: 10px; margin-top: 5px;">
                 <h2 style="font-size: 16px; color: #1e3a8a; border-bottom: 2.5px solid #3b82f6; padding-bottom: 6px;">
                     NHẬP THÔNG TIN TRANG 8 (QR HD SAISON)
@@ -1370,6 +1386,7 @@
                         <button type="button" class="tab-btn" onclick="switchPage(7, this)">7. In Mã Vận Đơn</button>
                         <button type="button" class="tab-btn" onclick="switchPage(8, this)">8. QR thanh toán HD SAISON</button>
                         <button type="button" class="tab-btn" id="btn-tab-9" onclick="switchPage(9, this)" style="background: #eff6ff; border-color: #3b82f6; color: #1d4ed8;">🪪 Trang 9 (CCCD)</button>
+                        <button type="button" class="tab-btn" id="btn-tab-11" onclick="switchPage(11, this)" style="background:#f0fdf4;border-color:#16a34a;color:#15803d">📝 Trang 11 (Thông tin khách trả góp)</button>
                     </div>
                 </div>
                 <button type="button" class="btn-print-submit" id="btn-main-print" onclick="cleanPrint()">🖨️ IN MẪU ĐANG CHỌN</button>
@@ -2163,7 +2180,51 @@ Xe máy Quang Vinh 5</p>
                         </div>
                     </div>
 
-                    <!-- ================= MẪU 8: QR HD SAISON ================= -->
+                    <div id="page-view-11" class="paper-sheet">
+  <h2>Phiếu thu thập thông tin khách hàng trả góp</h2>
+
+  <div class="sec">I. Thông tin khoản vay &amp; sản phẩm</div>
+  <div class="ln">• <b>Loại xe mua:</b> <span class="t11o" data-f="loaixe"></span></div>
+  <div class="row"><div>• <b>Giá xe:</b> <span class="t11o" data-f="giaxe"></span></div><div><b>Số tiền trả trước:</b> <span class="t11o" data-f="tratruoc"></span></div></div>
+  <div class="ln">• <b>Số tiền vay (nợ lại):</b> <span class="t11o" data-f="tienvay"></span></div>
+  <div class="row"><div>• <b>Thời hạn vay:</b> <span class="t11o" data-f="thang"></span> tháng</div><div><b>Số tiền góp hàng tháng:</b> <span class="t11o" data-f="gop"></span></div></div>
+
+  <div class="sec">II. Thông tin cá nhân khách hàng</div>
+  <div class="ln">• <b>Họ và tên:</b> <span class="t11o" data-f="hoten"></span></div>
+  <div class="row"><div>• <b>Số CCCD:</b> <span class="t11o" data-f="cccd"></span></div><div><b>Ngày cấp:</b> <span class="t11o" data-f="ngaycap"></span></div></div>
+  <div class="row"><div>• <b>Ngày tháng năm sinh:</b> <span class="t11o" data-f="ngaysinh"></span></div><div><b>Tuổi (Con giáp):</b> <span class="t11o" data-f="tuoi"></span></div></div>
+  <div class="ln">• <b>Số điện thoại liên hệ:</b> <span class="t11o" data-f="sdt"></span></div>
+  <div class="ln">• <b>Địa chỉ thường trú (theo CCCD):</b></div>
+  <div class="ln sub"><i>- Trước sáp nhập:</i> <span class="t11o" data-f="ttTruoc"></span></div>
+  <div class="ln sub"><i>- Sau sáp nhập:</i> <span class="t11o" data-f="ttSau"></span></div>
+  <div class="ln">• <b>Địa chỉ tạm trú (nơi ở hiện tại):</b></div>
+  <div class="ln sub"><i>- Trước sáp nhập:</i> <span class="t11o" data-f="tamTruoc"></span></div>
+  <div class="ln sub"><i>- Sau sáp nhập:</i> <span class="t11o" data-f="tamSau"></span></div>
+
+  <div class="sec">III. Thông tin nghề nghiệp &amp; thu nhập</div>
+  <div class="ln">• <b>Nghề nghiệp / Chức vụ:</b> <span class="t11o" data-f="nghe"></span></div>
+  <div class="ln">• <b>Tên công ty / Nơi làm việc:</b> <span class="t11o" data-f="congty"></span></div>
+  <div class="ln">• <b>Địa chỉ công ty:</b> <span class="t11o" data-f="dccty"></span></div>
+  <div class="ln">• <b>SĐT công ty / Quản lý (nếu có):</b> <span class="t11o" data-f="sdtcty"></span></div>
+  <div class="ln">• <b>Thu nhập hàng tháng:</b> <span class="t11o" data-f="thunhap"></span></div>
+
+  <div class="sec">IV. Thông tin gia đình &amp; người thân</div>
+  <div class="row"><div>• <b>Họ và tên Bố:</b> <span class="t11o" data-f="bo"></span></div><div><b>Năm sinh:</b> <span class="t11o" data-f="boNam"></span></div></div>
+  <div class="row"><div>• <b>Họ và tên Mẹ:</b> <span class="t11o" data-f="me"></span></div><div><b>Năm sinh:</b> <span class="t11o" data-f="meNam"></span></div></div>
+  <div class="ln">• <b>Số điện thoại Bố hoặc Mẹ:</b> <span class="t11o" data-f="sdtbm"></span></div>
+  <div class="ln">• <b>Gia đình có tổng cộng:</b> <span class="t11o" data-f="soAnh"></span> anh chị em. Họ tên &amp; năm sinh từng người:</div>
+  <div class="row sub"><div><b>1.</b> <span class="t11o" data-f="s1n"></span></div><div><i>Năm sinh:</i> <span class="t11o" data-f="s1y"></span></div></div>
+  <div class="row sub"><div><b>2.</b> <span class="t11o" data-f="s2n"></span></div><div><i>Năm sinh:</i> <span class="t11o" data-f="s2y"></span></div></div>
+  <div class="row sub"><div><b>3.</b> <span class="t11o" data-f="s3n"></span></div><div><i>Năm sinh:</i> <span class="t11o" data-f="s3y"></span></div></div>
+  <div class="row sub"><div><b>4.</b> <span class="t11o" data-f="s4n"></span></div><div><i>Năm sinh:</i> <span class="t11o" data-f="s4y"></span></div></div>
+  <div class="row"><div>• <b>Họ và tên (Vợ/Chồng):</b> <span class="t11o" data-f="vc"></span></div><div><b>Năm sinh:</b> <span class="t11o" data-f="vcNam"></span></div></div>
+
+  <div style="display:flex;justify-content:space-around;text-align:center;font-weight:bold;margin-top:10px">
+    <div>Khách hàng ký xác nhận<div style="height:55px"></div></div>
+    <div>Người thu thập thông tin<div style="height:55px"></div></div>
+  </div>
+</div>
+<!-- ================= MẪU 8: QR HD SAISON ================= -->
                     <div id="page-view-8" class="paper-sheet" style="padding: 20px;">
                         <div style="background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 600px; margin: 0 auto;">
                             <h2 style="margin: 0 0 5px 0; color: #d32f2f; text-align: center; text-transform: uppercase; font-size: 20px;">QR HD SAISON</h2>
@@ -2706,16 +2767,21 @@ Xe máy Quang Vinh 5</p>
             const sidebarDefault = document.getElementById('sidebar-form-default');
             const sidebarPage7 = document.getElementById('sidebar-form-page7');
             const sidebarPage8 = document.getElementById('sidebar-form-page8');
+            const sidebarPage11 = document.getElementById('sidebar-form-page11');
+            if (pageIndex !== 11 && typeof t11StopCamera === 'function') t11StopCamera();
 
             if (sidebarDefault && sidebarPage7 && sidebarPage8) {
                 sidebarDefault.style.display = 'none';
                 sidebarPage7.style.display = 'none';
                 sidebarPage8.style.display = 'none';
+                if (sidebarPage11) sidebarPage11.style.display = 'none';
 
                 if (pageIndex === 7) {
                     sidebarPage7.style.display = 'flex';
                 } else if (pageIndex === 8) {
                     sidebarPage8.style.display = 'flex';
+                } else if (pageIndex === 11 && sidebarPage11) {
+                    sidebarPage11.style.display = 'flex';
                 } else {
                     sidebarDefault.style.display = 'flex';
                 }
@@ -5511,6 +5577,175 @@ window.scanField1DFromFile = input => fileFlow(input, '1d', () => L_1D.stop(), o
         }).observe(chamber, { childList: true });
     }
 })();
+</script>
+<script>
+// ================= TRANG 11: THÔNG TIN KHÁCH TRẢ GÓP =================
+// [id, nhãn, kiểu]  kiểu: m = tiền, h = nửa hàng, d = ngày dd/mm/yyyy
+const T11_FORM = [
+  ['I. Khoản vay & sản phẩm', [['loaixe','Loại xe mua'],['giaxe','Giá xe (VNĐ)','mh'],['tratruoc','Số tiền trả trước (VNĐ)','mh'],['tienvay','Số tiền vay / nợ lại (tự tính, sửa được)','m'],['thang','Thời hạn vay (tháng)','h'],['gop','Số tiền góp hàng tháng (VNĐ)','mh']]],
+  ['II. Thông tin cá nhân', [['hoten','Họ và tên','u'],['cccd','Số CCCD','h'],['ngaycap','Ngày cấp (dd/mm/yyyy)','dh'],['ngaysinh','Ngày sinh (dd/mm/yyyy)','dh'],['tuoi','Tuổi (Con giáp) - tự tính','h'],['sdt','Số điện thoại'],['ttTruoc','Thường trú - Trước sáp nhập','u'],['ttSau','Thường trú - Sau sáp nhập','u'],['tamTruoc','Tạm trú - Trước sáp nhập','u'],['tamSau','Tạm trú - Sau sáp nhập','u']]],
+  ['III. Nghề nghiệp & thu nhập', [['nghe','Nghề nghiệp / Chức vụ'],['congty','Tên công ty / Nơi làm việc'],['dccty','Địa chỉ công ty'],['sdtcty','SĐT công ty / Quản lý'],['thunhap','Thu nhập hàng tháng (VNĐ)','m']]],
+  ['IV. Gia đình & người thân', [['bo','Họ tên Bố','u'],['boNam','Năm sinh Bố','h'],['me','Họ tên Mẹ','u'],['meNam','Năm sinh Mẹ','h'],['sdtbm','SĐT Bố hoặc Mẹ'],['soAnh','Tổng số anh chị em'],['s1n','Anh/chị/em 1 - Họ tên','u'],['s1y','Năm sinh','h'],['s2n','Anh/chị/em 2 - Họ tên','u'],['s2y','Năm sinh','h'],['s3n','Anh/chị/em 3 - Họ tên','u'],['s3y','Năm sinh','h'],['s4n','Anh/chị/em 4 - Họ tên','u'],['s4y','Năm sinh','h'],['vc','Họ tên Vợ/Chồng','u'],['vcNam','Năm sinh Vợ/Chồng','h']]]
+];
+
+function t11Init() {
+  const box = document.getElementById('sidebar-form-page11');
+  if (!box || box.dataset.ready) return;
+  box.dataset.ready = 1;
+  let h = '<h2>NHẬP THÔNG TIN KHÁCH TRẢ GÓP</h2>' +
+    '<div class="qr-box"><div class="section-tag" style="margin:0">Quét QR trên CCCD gắn chip</div>' +
+    '<button onclick="t11StartCamera()">📷 Quét bằng camera</button>' +
+    '<video id="t11-video" playsinline muted></video>' +
+    '<button class="alt" onclick="document.getElementById(\'t11-file\').click()">🖼️ Chọn ảnh mặt sau CCCD</button>' +
+    '<input type="file" id="t11-file" accept="image/*" style="display:none" onchange="t11ScanFile(this)">' +
+    '<input type="text" id="t11-paste" placeholder="Hoặc dán / bắn súng quét mã vào đây rồi Enter" style="padding:8px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px" onkeydown="if(event.key===\'Enter\'){t11ApplyQR(this.value);this.value=\'\'}">' +
+    '<div class="form-group"><label>Địa chỉ trong QR thuộc loại</label><select id="t11-addrmode"><option value="ttTruoc">Thường trú - Trước sáp nhập</option><option value="ttSau">Thường trú - Sau sáp nhập</option></select></div>' +
+    '<div id="t11-status"></div></div>';
+  T11_FORM.forEach(([title, fields]) => {
+    h += '<div class="section-tag">' + title + '</div><div class="grid-2">';
+    fields.forEach(([id, label, k]) => {
+      k = k || '';
+      h += '<div class="form-group" style="' + (k.includes('h') ? '' : 'grid-column:1/-1') + '"><label>' + label + '</label>' +
+        '<input type="text" id="t11_' + id + '" ' + (k.includes('u') ? 'style="text-transform:uppercase" ' : '') +
+        'oninput="t11OnInput(\'' + id + '\')"></div>';
+    });
+    h += '</div>';
+  });
+  h += '<button class="btn-action" style="background:#475569" onclick="t11CopyAddr()">Chép địa chỉ thường trú → tạm trú</button>';
+  h += '<button class="btn-action" style="background:#dc2626" onclick="t11Clear()">Xóa trắng phiếu</button>';
+  box.innerHTML = h;
+  t11Sync();
+}
+
+const T11_MONEY = ['giaxe','tratruoc','tienvay','gop','thunhap'];
+const T11_UPPER = ['hoten','ttTruoc','ttSau','tamTruoc','tamSau','bo','me','s1n','s2n','s3n','s4n','vc'];
+
+function t11Val(id) { const e = document.getElementById('t11_' + id); return e ? e.value.trim() : ''; }
+function t11Set(id, v) { const e = document.getElementById('t11_' + id); if (e) e.value = v; }
+function t11Money(v) { const n = String(v).replace(/\D/g, ''); return n ? Number(n).toLocaleString('vi-VN') + ' VNĐ' : ''; }
+
+function t11Zodiac(birth) {
+  const m = birth.match(/(\d{4})\s*$/);
+  if (!m) return '';
+  const y = +m[1];
+  const can = ['Canh','Tân','Nhâm','Quý','Giáp','Ất','Bính','Đinh','Mậu','Kỷ'][y % 10];
+  const chi = ['Thân','Dậu','Tuất','Hợi','Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi'][y % 12];
+  return (new Date().getFullYear() - y) + ' tuổi (' + can + ' ' + chi + ')';
+}
+
+function t11OnInput(id) {
+  const e = document.getElementById('t11_' + id);
+  if (T11_UPPER.includes(id)) e.value = e.value.toUpperCase();
+  if (id === 'tienvay') e.dataset.manual = e.value ? '1' : '';
+  if (id === 'ngaysinh') t11Set('tuoi', t11Zodiac(e.value));
+  if (id === 'giaxe' || id === 'tratruoc') t11AutoLoan();
+  t11Sync();
+}
+
+function t11AutoLoan() {
+  const e = document.getElementById('t11_tienvay');
+  if (e.dataset.manual) return;
+  const g = +t11Val('giaxe').replace(/\D/g, ''), t = +t11Val('tratruoc').replace(/\D/g, '');
+  e.value = g && g >= t ? String(g - t) : '';
+}
+
+function t11Sync() {
+  document.querySelectorAll('#page-view-11 .t11o').forEach(sp => {
+    const f = sp.dataset.f;
+    let v = t11Val(f);
+    if (T11_MONEY.includes(f)) v = t11Money(v);
+    if (f === 'ngaycap' || f === 'ngaysinh') v = v.replace(/\s*\/\s*/g, ' / ');
+    sp.textContent = v || '\u00a0'.repeat(30);
+  });
+}
+
+function t11CopyAddr() {
+  t11Set('tamTruoc', t11Val('ttTruoc'));
+  t11Set('tamSau', t11Val('ttSau'));
+  t11Sync();
+}
+
+function t11Clear() {
+  if (!confirm('Xóa trắng toàn bộ phiếu?')) return;
+  document.querySelectorAll('#sidebar-form-page11 input[id^="t11_"]').forEach(i => { i.value = ''; i.dataset.manual = ''; });
+  t11Sync();
+}
+
+// QR CCCD: SốCCCD|SốCMND cũ|Họ tên|ddmmyyyy sinh|Giới tính|Địa chỉ|ddmmyyyy cấp
+function t11Date(s) { s = (s || '').replace(/\D/g, ''); return s.length === 8 ? s.slice(0,2) + '/' + s.slice(2,4) + '/' + s.slice(4) : s; }
+
+function t11ApplyQR(text) {
+  const p = (text || '').split('|').map(s => s.trim());
+  const st = document.getElementById('t11-status');
+  if (p.length < 6 || !/^\d{9,12}$/.test(p[0])) {
+    st.style.color = '#dc2626';
+    st.textContent = 'Mã quét không đúng định dạng QR CCCD!';
+    return false;
+  }
+  t11Set('cccd', p[0]);
+  t11Set('hoten', (p[2] || '').toUpperCase());
+  t11Set('ngaysinh', t11Date(p[3]));
+  t11Set('tuoi', t11Zodiac(t11Val('ngaysinh')));
+  t11Set(document.getElementById('t11-addrmode').value, (p[5] || '').toUpperCase());
+  if (p[6]) t11Set('ngaycap', t11Date(p[6]));
+  t11Sync();
+  st.style.color = '#15803d';
+  st.textContent = '✔ Đã điền: ' + (p[2] || '') + ' - ' + p[0];
+  return true;
+}
+
+async function t11Decode(src) {
+  if (window.BarcodeDetector) {
+    try { const r = await new BarcodeDetector({ formats: ['qr_code'] }).detect(src); if (r[0]) return r[0].rawValue; } catch (e) {}
+  }
+  if (window.jsQR) {
+    const W = src.videoWidth || src.naturalWidth || src.width, H = src.videoHeight || src.naturalHeight || src.height;
+    for (const max of [1600, 1000, 640]) {
+      const k = Math.min(1, max / Math.max(W, H)), w = Math.round(W * k), h = Math.round(H * k);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0, w, h);
+      const q = jsQR(x.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'attemptBoth' });
+      if (q) return q.binaryData ? new TextDecoder('utf-8').decode(Uint8Array.from(q.binaryData)) : q.data;
+    }
+  }
+  return null;
+}
+
+let t11Stream = null;
+async function t11StartCamera() {
+  const v = document.getElementById('t11-video'), st = document.getElementById('t11-status');
+  try {
+    t11Stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 } } });
+  } catch (e) { st.style.color = '#dc2626'; st.textContent = 'Không mở được camera (cần HTTPS hoặc cấp quyền)'; return; }
+  v.srcObject = t11Stream; v.style.display = 'block'; await v.play();
+  st.style.color = '#15803d'; st.textContent = 'Đưa mã QR mặt sau CCCD vào khung hình...';
+  const loop = async () => {
+    if (!t11Stream) return;
+    const txt = await t11Decode(v);
+    if (txt && t11ApplyQR(txt)) { t11StopCamera(); return; }
+    setTimeout(loop, 250);
+  };
+  loop();
+}
+
+function t11StopCamera() {
+  if (t11Stream) { t11Stream.getTracks().forEach(t => t.stop()); t11Stream = null; }
+  const v = document.getElementById('t11-video');
+  if (v) { v.style.display = 'none'; v.srcObject = null; }
+}
+
+function t11ScanFile(input) {
+  const f = input.files[0], st = document.getElementById('t11-status');
+  if (!f) return;
+  const img = new Image();
+  img.onload = async () => {
+    const txt = await t11Decode(img);
+    if (!txt || !t11ApplyQR(txt)) { st.style.color = '#dc2626'; st.textContent = 'Không đọc được QR trong ảnh, hãy chụp rõ, gần hơn.'; }
+    URL.revokeObjectURL(img.src); input.value = '';
+  };
+  img.src = URL.createObjectURL(f);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', t11Init); else t11Init();
 </script>
 </body>
 </html>
