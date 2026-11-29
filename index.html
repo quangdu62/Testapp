@@ -154,13 +154,70 @@
             border-radius: 6px;
         }
 
-        .user-info-badge { background: #eff6ff; border: 1px solid #bfdbfe; padding: 10px; border-radius: 6px; font-size: 13px; color: #1e3a8a; display: flex; justify-content: space-between; }
-        .user-info-badge div { display: flex; justify-content: space-between; width: 100%; }
+        .user-info-badge {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #1e3a8a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .user-info-badge .user-info-text {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .btn-logout {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
         .key-status-badge { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; font-size: 13px; color: #334155; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
         .key-input-box { background: #f8fafc; border: 1px dashed #94a3b8; padding: 14px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
         .key-input-box label { font-size: 12px; font-weight: bold; color: #334155; text-transform: uppercase; }
         .key-input-box input { padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; outline: none; }
-        .btn-logout { background: #dc2626; color: white; border: none; padding: 10px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; }
+        ..user-info-badge {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #1e3a8a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .user-info-badge .user-info-text {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .btn-logout {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
         .btn-logout:hover { background: #b91c1c; }
 
         .section-tag {
@@ -984,7 +1041,10 @@
             </div>
 
             <div class="user-info-badge">
-                <div><span>Tài khoản:</span> <b id="display-user-name">Chưa đăng nhập</b></div>
+                <div class="user-info-text">
+                    <span>Tài khoản:</span> <b id="display-user-name">Chưa đăng nhập</b>
+                </div>
+                <button type="button" class="btn-logout" onclick="handleLogout()">Đăng xuất / Đổi TK</button>
             </div>
 
             <div class="key-status-badge">
@@ -999,7 +1059,7 @@
                 <button class="btn-action" onclick="manualSyncData()" style="background: #475569; padding: 8px; font-size: 12px; margin-top: 4px;">🔄 Đồng Bộ Lại Ngay</button>
             </div>
 
-            <button class="btn-logout" onclick="handleLogout()">Đăng xuất / Đổi tài khoản</button>
+            
 
             <!-- KHUNG NHẬP LIỆU CHUNG (DÀNH CHO TRANG 1 ĐẾN 6 & TRANG 9) -->
             <div id="sidebar-form-default" style="display: flex; flex-direction: column; gap: 10px; margin-top: 5px;">
