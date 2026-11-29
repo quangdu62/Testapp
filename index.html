@@ -2708,8 +2708,26 @@ Xe máy Quang Vinh 5</p>
 
                     chamber.innerHTML = '';
 
-                    const soHD = document.getElementById('in_sohd') ? document.getElementById('in_sohd').value.trim() : 'A4';
-                    const fileName = `Phieu_In_${soHD}.pdf`;
+                    // 1. Lấy tên mẫu từ nút tab đang sáng (bỏ số thứ tự "1. " và icon ở đầu)
+                    const activeTab = document.querySelector('.tab-btn.active');
+                    let mauName = activeTab
+                        ? activeTab.innerText.replace(/^[^\p{L}\p{N}]+/u, '').replace(/^\d+\.\s*/, '').trim()
+                        : 'Bieu_Mau';
+
+                    // 2. Lấy tên khách hàng tương ứng theo trang đang mở
+                    let khName = '';
+                    if (activeSheet.id === 'page-view-11' && document.getElementById('t11_hoten')) {
+                        khName = document.getElementById('t11_hoten').value.trim();
+                    } else if (activeSheet.id === 'page-view-8' && document.getElementById('qr_name')) {
+                        khName = document.getElementById('qr_name').value.trim();
+                    } else if (document.getElementById('in_hoten')) {
+                        khName = document.getElementById('in_hoten').value.trim();
+                    }
+
+                    // 3. Ghép thành tên file sạch ký tự đặc biệt cấm trên hệ điều hành
+                    const rawTitle = khName ? `${mauName} - ${khName}` : mauName;
+                    const safeTitle = rawTitle.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
+                    const fileName = `${safeTitle}.pdf`;
                     const pdfBlob = pdf.output('blob');
                     const pdfFile = new File([pdfBlob], fileName, { type: 'application/pdf' });
 
