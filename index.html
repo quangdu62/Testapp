@@ -2202,11 +2202,13 @@ Xe máy Quang Vinh 5</p>
   <div class="ln sub"><i>- Sau sáp nhập:</i> <span class="t11o" data-f="tamSau"></span></div>
 
   <div class="sec">III. Thông tin nghề nghiệp &amp; thu nhập</div>
-  <div class="ln">• <b>Nghề nghiệp / Chức vụ:</b> <span class="t11o" data-f="nghe"></span></div>
+  <div class="row"><div>• <b>Nghề nghiệp / Chức vụ:</b> <span class="t11o" data-f="nghe"></span></div><div><b>Công việc cụ thể:</b> <span class="t11o" data-f="congviec"></span></div></div>
   <div class="ln">• <b>Tên công ty / Nơi làm việc:</b> <span class="t11o" data-f="congty"></span></div>
   <div class="ln">• <b>Địa chỉ công ty:</b> <span class="t11o" data-f="dccty"></span></div>
   <div class="ln">• <b>SĐT công ty / Quản lý (nếu có):</b> <span class="t11o" data-f="sdtcty"></span></div>
-  <div class="ln">• <b>Thu nhập hàng tháng:</b> <span class="t11o" data-f="thunhap"></span></div>
+  <div class="row"><div>• <b>Lương cơ bản:</b> <span class="t11o" data-f="luongcb"></span></div><div><b>Phụ cấp các loại:</b> <span class="t11o" data-f="phucap"></span></div></div>
+  <div class="row"><div>• <b>Tiền tăng ca / 1 giờ:</b> <span class="t11o" data-f="tangcagio"></span></div><div><b>Tăng ca / tháng:</b> <span class="t11o" data-f="tangcathang"></span></div></div>
+  <div class="ln">• <b>Tổng thu nhập hàng tháng:</b> <span class="t11o" data-f="thunhap"></span></div>
 
   <div class="sec">IV. Thông tin gia đình &amp; người thân</div>
   <div class="row"><div>• <b>Họ và tên Bố:</b> <span class="t11o" data-f="bo"></span></div><div><b>Năm sinh:</b> <span class="t11o" data-f="boNam"></span></div></div>
@@ -2220,9 +2222,7 @@ Xe máy Quang Vinh 5</p>
   <div class="row"><div>• <b>Họ và tên (Vợ/Chồng):</b> <span class="t11o" data-f="vc"></span></div><div><b>Năm sinh:</b> <span class="t11o" data-f="vcNam"></span></div></div>
 
   <div style="display:flex;justify-content:space-around;text-align:center;font-weight:bold;margin-top:10px">
-    <div>Khách hàng ký xác nhận<div style="height:55px"></div></div>
-    <div>Người thu thập thông tin<div style="height:55px"></div></div>
-  </div>
+      </div>
 </div>
 <!-- ================= MẪU 8: QR HD SAISON ================= -->
                     <div id="page-view-8" class="paper-sheet" style="padding: 20px;">
@@ -5584,7 +5584,19 @@ window.scanField1DFromFile = input => fileFlow(input, '1d', () => L_1D.stop(), o
 const T11_FORM = [
   ['I. Khoản vay & sản phẩm', [['loaixe','Loại xe mua'],['giaxe','Giá xe (VNĐ)','mh'],['tratruoc','Số tiền trả trước (VNĐ)','mh'],['tienvay','Số tiền vay / nợ lại (tự tính, sửa được)','m'],['thang','Thời hạn vay (tháng)','h'],['gop','Số tiền góp hàng tháng (VNĐ)','mh']]],
   ['II. Thông tin cá nhân', [['hoten','Họ và tên','u'],['cccd','Số CCCD','h'],['ngaycap','Ngày cấp (dd/mm/yyyy)','dh'],['ngaysinh','Ngày sinh (dd/mm/yyyy)','dh'],['tuoi','Tuổi (Con giáp) - tự tính','h'],['sdt','Số điện thoại'],['ttTruoc','Thường trú - Trước sáp nhập','u'],['ttSau','Thường trú - Sau sáp nhập','u'],['tamTruoc','Tạm trú - Trước sáp nhập','u'],['tamSau','Tạm trú - Sau sáp nhập','u']]],
-  ['III. Nghề nghiệp & thu nhập', [['nghe','Nghề nghiệp / Chức vụ'],['congty','Tên công ty / Nơi làm việc'],['dccty','Địa chỉ công ty'],['sdtcty','SĐT công ty / Quản lý'],['thunhap','Thu nhập hàng tháng (VNĐ)','m']]],
+  // Trong mảng T11_FORM, thay thế mục 'III. Nghề nghiệp & thu nhập' bằng:
+  ['III. Nghề nghiệp & thu nhập', [
+    ['nghe','Nghề nghiệp / Chức vụ','h'],
+    ['congviec','Làm công việc gì ở công ty','h'],
+    ['congty','Tên công ty / Nơi làm việc'],
+    ['dccty','Địa chỉ công ty'],
+    ['sdtcty','SĐT công ty / Quản lý'],
+    ['luongcb','Lương cơ bản (VNĐ)','mh'],
+    ['phucap','Phụ cấp các loại bao nhiêu (VNĐ)','mh'],
+    ['tangcagio','Tăng ca bao tiền 1 tiếng (VNĐ)','mh'],
+    ['tangcathang','Tháng tăng ca bao nhiêu (giờ / tiền)','h'],
+    ['thunhap','Tổng thu nhập hàng tháng (VNĐ)','m']
+  ]],
   ['IV. Gia đình & người thân', [['bo','Họ tên Bố','u'],['boNam','Năm sinh Bố','h'],['me','Họ tên Mẹ','u'],['meNam','Năm sinh Mẹ','h'],['sdtbm','SĐT Bố hoặc Mẹ'],['soAnh','Tổng số anh chị em'],['s1n','Anh/chị/em 1 - Họ tên','u'],['s1y','Năm sinh','h'],['s2n','Anh/chị/em 2 - Họ tên','u'],['s2y','Năm sinh','h'],['s3n','Anh/chị/em 3 - Họ tên','u'],['s3y','Năm sinh','h'],['s4n','Anh/chị/em 4 - Họ tên','u'],['s4y','Năm sinh','h'],['vc','Họ tên Vợ/Chồng','u'],['vcNam','Năm sinh Vợ/Chồng','h']]]
 ];
 
@@ -5746,6 +5758,29 @@ function t11ScanFile(input) {
   img.src = URL.createObjectURL(f);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', t11Init); else t11Init();
+</script>
+<script>
+(function () {
+    function autoEnableMobiApp() {
+        var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 900;
+        if (isMobile) {
+            document.body.classList.add('is-mobile-app');
+            var btn = document.getElementById('btn-toggle-mode');
+            if (btn) {
+                btn.innerText = '💻 Quay lại Giao diện Máy tính';
+            }
+            if (typeof autoScaleA4Preview === 'function') {
+                setTimeout(autoScaleA4Preview, 120);
+            }
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', autoEnableMobiApp);
+    } else {
+        autoEnableMobiApp();
+    }
+})();
 </script>
 </body>
 </html>
